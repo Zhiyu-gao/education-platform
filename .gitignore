@@ -5,3 +5,35 @@
 # Keep examples in repo
 !.env.example
 !**/.env.example
+
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+**/.venv/
+
+# Node
+**/node_modules/
+**/dist/
+
+# Logs
+logs/
+**/logs/
+*.log
+
+# Runtime data / vector stores / trained models (regenerable)
+ai_service/chroma_db/
+ai_service/qdrant_db/
+ai_service/models/
+ai_service/data/
+ai_service/*.xlsx
+ai_service/*.csv
+backend/*.csv
+
+# IDE / OS
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/

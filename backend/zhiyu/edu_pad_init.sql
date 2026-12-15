@@ -1,4 +1,5 @@
 -- Pad 端作业/考试/任务初始化表
+-- 幂等脚本：可在 MySQL 5.7+/8.0 上重复执行，已存在的表/列自动跳过
 
 CREATE TABLE IF NOT EXISTS edu_homework (
   homework_id BIGINT NOT NULL AUTO_INCREMENT,
@@ -120,7 +121,25 @@ CREATE TABLE IF NOT EXISTS edu_user_class_profile (
   KEY idx_profile_class_name (class_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-ALTER TABLE student_performance
-  ADD COLUMN IF NOT EXISTS grade_no INT DEFAULT NULL,
-  ADD COLUMN IF NOT EXISTS class_no INT DEFAULT NULL,
-  ADD COLUMN IF NOT EXISTS class_name VARCHAR(50) DEFAULT NULL;
+-- 为 student_performance 补充班级字段（MySQL 不支持 ADD COLUMN IF NOT EXISTS，
+-- 改用 information_schema 判断 + 动态 SQL，列已存在则跳过）
+SET @col_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'student_performance' AND COLUMN_NAME = 'grade_no');
+SET @ddl = IF(@col_exists = 0,
+  'ALTER TABLE student_performance ADD COLUMN grade_no INT DEFAULT NULL',
+  'SELECT ''grade_no already exists'' AS msg');
+PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @col_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'student_performance' AND COLUMN_NAME = 'class_no');
+SET @ddl = IF(@col_exists = 0,
+  'ALTER TABLE student_performance ADD COLUMN class_no INT DEFAULT NULL',
+  'SELECT ''class_no already exists'' AS msg');
+PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @col_exists = (SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'student_performance' AND COLUMN_NAME = 'class_name');
+SET @ddl = IF(@col_exists = 0,
+  'ALTER TABLE student_performance ADD COLUMN class_name VARCHAR(50) DEFAULT NULL',
+  'SELECT ''class_name already exists'' AS msg');
+PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt;

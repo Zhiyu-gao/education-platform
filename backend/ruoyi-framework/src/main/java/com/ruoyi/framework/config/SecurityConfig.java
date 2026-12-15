@@ -115,9 +115,7 @@ public class SecurityConfig
                     // 静态资源，可匿名访问
                     .antMatchers(HttpMethod.GET, "/", "/*.html", "/**/*.html", "/**/*.css", "/**/*.js", "/profile/**").permitAll()
                     .antMatchers("/swagger-ui.html", "/swagger-resources/**", "/webjars/**", "/*/api-docs", "/druid/**").permitAll()
-                    // 学生成绩相关接口允许匿名访问
-                    .antMatchers("/student/performance/list").permitAll()
-                    .antMatchers("/student/performance/test").permitAll()
+                    // 教育端登录/注册接口允许匿名访问（成绩数据接口已收回匿名放行，需登录）
                     .antMatchers("/student/performance/anonymous/**").permitAll()
                     .antMatchers("/education/pad/auth/**").permitAll()
                     // 除上面外的所有请求全部需要鉴权认证
