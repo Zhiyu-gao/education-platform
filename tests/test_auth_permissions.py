@@ -1,3 +1,5 @@
+import subprocess
+
 import requests
 
 from conftest import API, AI, call, is_denied, is_ok
@@ -80,3 +82,22 @@ def test_ai_service_endpoints_public_and_shape():
     assert "provider" in status and "onlineModelEnabled" in status
     model = requests.get(f"{AI}/model-info", timeout=20).json()
     assert model.get("status") == "success"
+
+def test_ai_env_file_injected():
+    key = subprocess.run(
+        ["docker", "exec", "edu_ai", "printenv", "DASHSCOPE_API_KEY"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert key.returncode == 0 and key.stdout.strip(), "edu_ai 未注入 DASHSCOPE_API_KEY（检查 docker-compose env_file）"
+
+    provider = subprocess.run(
+        ["docker", "exec", "edu_ai", "printenv", "LLM_PROVIDER"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    ).stdout.strip()
+    assert provider in ("local", "dashscope"), f"unexpected provider env: {provider!r}"
+    status = requests.get(f"{AI}/llm-status", timeout=20).json()
+    assert status.get("provider") == provider, f"provider mismatch: env={provider} status={status}"

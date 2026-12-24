@@ -30,6 +30,8 @@ services:
     container_name: edu_ai
     restart: always
     mem_limit: 1200m
+    env_file:
+      - ./ai_service/.env
     environment:
       EDU_DB_HOST: edu-mysql
       EDU_DB_PORT: "3306"
@@ -38,7 +40,6 @@ services:
       EDU_DB_PASSWORD: "123456"
       HF_ENDPOINT: https://hf-mirror.com
       HF_HOME: /root/.cache/huggingface
-      LLM_PROVIDER: local
       LOCAL_LLM_BASE_URL: http://host.docker.internal:11434/v1
       LOCAL_LLM_MODEL: qwen3.5:4b
       LOCAL_LLM_TIMEOUT: "120"
