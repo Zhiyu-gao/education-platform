@@ -1,0 +1,86 @@
+services:
+  edu-mysql:
+    image: mysql:8
+    container_name: edu_mysql
+    restart: always
+    mem_limit: 768m
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --log-bin-trust-function-creators=1
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: "ry-vue"
+      TZ: Asia/Shanghai
+    volumes:
+      - edu_mysql_data:/var/lib/mysql
+      - ./deploy/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./deploy/sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  edu-redis:
+    image: redis:7
+    container_name: edu_redis
+    restart: always
+    mem_limit: 128m
+
+  edu-ai:
+    build: ./ai_service
+    container_name: edu_ai
+    restart: always
+    mem_limit: 1200m
+    environment:
+      EDU_DB_HOST: edu-mysql
+      EDU_DB_PORT: "3306"
+      EDU_DB_NAME: ry-vue
+      EDU_DB_USER: root
+      EDU_DB_PASSWORD: "123456"
+      HF_ENDPOINT: https://hf-mirror.com
+      HF_HOME: /root/.cache/huggingface
+      LLM_PROVIDER: local
+      LOCAL_LLM_BASE_URL: http://host.docker.internal:11434/v1
+      LOCAL_LLM_MODEL: qwen3.5:4b
+      LOCAL_LLM_TIMEOUT: "120"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - edu_hf_cache:/root/.cache/huggingface
+    depends_on:
+      edu-mysql:
+        condition: service_healthy
+
+  edu-backend:
+    build: ./backend
+    container_name: edu_backend
+    restart: always
+    mem_limit: 1024m
+    environment:
+      SPRING_DATASOURCE_DRUID_MASTER_URL: jdbc:mysql://edu-mysql:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8
+      SPRING_DATASOURCE_DRUID_MASTER_USERNAME: root
+      SPRING_DATASOURCE_DRUID_MASTER_PASSWORD: "123456"
+      SPRING_REDIS_HOST: edu-redis
+      TZ: Asia/Shanghai
+    volumes:
+      - edu_upload:/root/education-platform/uploadPath
+    depends_on:
+      edu-mysql:
+        condition: service_healthy
+      edu-redis:
+        condition: service_started
+
+  edu-frontend:
+    build: ./frontend
+    container_name: edu_frontend
+    restart: always
+    mem_limit: 64m
+    ports:
+      - "81:80"
+    depends_on:
+      - edu-backend
+      - edu-ai
+
+volumes:
+  edu_mysql_data:
+  edu_hf_cache:
+  edu_upload:
