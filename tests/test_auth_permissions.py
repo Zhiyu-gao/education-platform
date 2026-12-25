@@ -9,7 +9,11 @@ def test_public_captcha_and_health():
     r = requests.get(f"{API}/captchaImage", timeout=10)
     assert r.status_code == 200
     body = r.json()
-    assert body.get("code") == 200 and body.get("uuid") and body.get("img")
+    assert body.get("code") == 200
+    if body.get("captchaEnabled", True):
+        assert body.get("uuid") and body.get("img")
+    else:
+        assert body.get("captchaEnabled") is False
 
 
 def test_unauthorized_pad_endpoints():

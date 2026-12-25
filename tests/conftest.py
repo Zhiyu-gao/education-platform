@@ -94,21 +94,21 @@ def ruoyi_login(username: str, password: str) -> str:
     cap = requests.get(f"{API}/captchaImage", timeout=10)
     assert cap.status_code == 200, cap.text[:200]
     cj = cap.json()
-    uuid_ = cj.get("uuid")
-    assert uuid_ and cj.get("code") == 200, f"captcha failed: {cj}"
-    raw = subprocess.run(
-        ["docker", "exec", REDIS_CONTAINER, "redis-cli", "GET", f"captcha_codes:{uuid_}"],
-        capture_output=True,
-        text=True,
-        timeout=10,
-        check=True,
-    ).stdout.strip()
-    answer = json.loads(raw) if raw.startswith('"') else raw
-    r = requests.post(
-        f"{API}/login",
-        json={"username": username, "password": password, "code": answer, "uuid": uuid_},
-        timeout=10,
-    )
+    assert cj.get("code") == 200, f"captcha endpoint failed: {cj}"
+    payload = {"username": username, "password": password}
+    if cj.get("captchaEnabled", True):
+        uuid_ = cj.get("uuid")
+        assert uuid_ and cj.get("img"), f"captcha payload invalid: {cj}"
+        raw = subprocess.run(
+            ["docker", "exec", REDIS_CONTAINER, "redis-cli", "GET", f"captcha_codes:{uuid_}"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=True,
+        ).stdout.strip()
+        answer = json.loads(raw) if raw.startswith('"') else raw
+        payload.update(code=answer, uuid=uuid_)
+    r = requests.post(f"{API}/login", json=payload, timeout=10)
     assert r.status_code == 200, f"admin login HTTP {r.status_code}: {r.text[:200]}"
     body = r.json()
     assert body.get("code") == 200 and body.get("token"), f"admin login failed: {body}"
