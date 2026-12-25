@@ -17,6 +17,13 @@
       <el-tabs v-model="activeTab" stretch>
         <el-tab-pane label="登录" name="login">
           <el-form ref="loginRef" :model="loginForm" :rules="loginRules" label-position="top">
+            <div style="margin-bottom: 12px; padding: 9px 11px; border-radius: 8px; background: #eef6ff; color: #36567f; font-size: 12px; line-height: 1.65;">
+              面试演示账号：老师 <strong>t_g1c1 / 123456</strong>，学生 <strong>s_g1c1 / 123456</strong>（年级选 1、班级选 1）
+              <div style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <el-button size="small" @click="fillDemo('teacher')">填入老师演示账号</el-button>
+                <el-button size="small" @click="fillDemo('student')">填入学生演示账号</el-button>
+              </div>
+            </div>
             <el-form-item label="账号" prop="username">
               <el-input v-model="loginForm.username" placeholder="请输入账号" clearable />
             </el-form-item>
@@ -130,11 +137,25 @@ const loginRef = ref()
 const registerRef = ref()
 
 const loginForm = reactive({
-  username: '',
-  password: '',
+  username: 't_g1c1',
+  password: '123456',
   gradeNo: 1,
   classNo: 1
 })
+
+function fillDemo(type) {
+  activeTab.value = 'login'
+  roleType.value = type
+  loginForm.gradeNo = 1
+  loginForm.classNo = 1
+  if (type === 'teacher') {
+    loginForm.username = 't_g1c1'
+    loginForm.password = '123456'
+  } else {
+    loginForm.username = 's_g1c1'
+    loginForm.password = '123456'
+  }
+}
 
 const registerForm = reactive({
   username: '',

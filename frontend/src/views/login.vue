@@ -23,6 +23,10 @@
               <div class="panel-title">主控制台账号登录</div>
             </template>
 
+            <div style="margin-bottom: 12px; padding: 9px 11px; border-radius: 8px; background: #eef6ff; color: #36567f; font-size: 12px; line-height: 1.65;">
+              面试演示账号已预填：<strong>zhiyu</strong> / <strong>Aa451145473</strong>，直接点击下方“登 录”即可。
+            </div>
+
             <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form" auto-complete="on">
               <el-form-item prop="username">
                 <el-input v-model="loginForm.username" placeholder="请输入账号" :prefix-icon="User" />
@@ -43,7 +47,7 @@
 
               <div class="row-between">
                 <el-checkbox v-model="loginForm.rememberMe">记住密码</el-checkbox>
-                <router-link v-if="register" to="/register" class="register-link">立即注册</router-link>
+                <router-link v-if="register" :to="{ path: '/education/auth', query: { tab: 'register' } }" class="register-link">老师/学生注册</router-link>
               </div>
 
               <el-button type="primary" :loading="loading" class="submit-btn" @click.prevent="handleLogin">登 录</el-button>
@@ -124,9 +128,12 @@ const navRef = ref(null)
 const showLoginPanel = ref(false)
 const showPassword = ref(false)
 
+const DEMO_USERNAME = 'zhiyu'
+const DEMO_PASSWORD = 'Aa451145473'
+
 const loginForm = ref({
-  username: 'admin',
-  password: 'admin123',
+  username: DEMO_USERNAME,
+  password: DEMO_PASSWORD,
   rememberMe: false,
   code: '',
   uuid: ''
@@ -140,7 +147,7 @@ const loginRules = {
 
 const codeUrl = ref('')
 const loading = ref(false)
-const captchaEnabled = ref(true)
+const captchaEnabled = ref(false)
 const register = ref(true)
 const redirect = ref(undefined)
 
@@ -217,9 +224,11 @@ function getCookie() {
   const username = Cookies.get('username')
   const password = Cookies.get('password')
   const rememberMe = Cookies.get('rememberMe')
+  // 忽略历史遗留的 admin/admin123 占位 cookie，始终回退到可用的演示管理员账号
+  const hasValidSaved = username && username !== 'admin' && password
   loginForm.value = {
-    username: username === undefined ? loginForm.value.username : username,
-    password: password === undefined ? loginForm.value.password : decrypt(password),
+    username: hasValidSaved ? username : DEMO_USERNAME,
+    password: hasValidSaved ? (decrypt(password) || DEMO_PASSWORD) : DEMO_PASSWORD,
     rememberMe: rememberMe === undefined ? false : Boolean(rememberMe),
     code: '',
     uuid: ''
