@@ -264,7 +264,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { listStudentPerformance, getStudentPerformance, addStudentPerformance, delStudentPerformance, batchDelStudentPerformance } from '@/api/education/index'
+import { listStudentPerformance, getStudentPerformance, addStudentPerformance } from '@/api/education/index'
 import { parseTime } from '@/utils/ruoyi'
 import Pagination from '@/components/Pagination'
 import RightToolbar from '@/components/RightToolbar'
@@ -468,12 +468,6 @@ const handleUpdate = (row) => {
 const handleDelete = async (id) => {
   // 保留删除功能，后续可实现
   ElMessage.info('删除功能待实现')
-}
-
-// 批量删除
-const handleBatchDelete = async () => {
-  // 保留批量删除功能，后续可实现
-  ElMessage.info('批量删除功能待实现')
 }
 
 // 初始化

@@ -1,18 +1,14 @@
+import base64
+import io
+import json
 import os
 import time
 import uuid
-import json
-import base64
-import io
-from typing import List, Dict, Any
+from typing import Any, Dict, List
 
-from fastapi import FastAPI, UploadFile, File, HTTPException, Path, Body, Form
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from PIL import Image, ImageDraw, ImageStat, ImageOps, UnidentifiedImageError
 import dashscope
 import requests
-
+from auth_middleware import AIAuthMiddleware
 from config import (
     ensure_dashscope_api_key,
     get_llm_provider,
@@ -20,9 +16,12 @@ from config import (
     get_local_llm_model,
     get_local_llm_timeout,
 )
-from rag_service import RAGService
+from fastapi import Body, FastAPI, File, Form, HTTPException, Path, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from PIL import Image, ImageDraw, ImageOps, ImageStat, UnidentifiedImageError
 from prediction_service import PredictionService
-from auth_middleware import AIAuthMiddleware
+from rag_service import RAGService
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")

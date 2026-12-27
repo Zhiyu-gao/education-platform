@@ -8,9 +8,6 @@ from typing import Any
 import dashscope
 import pandas as pd
 import requests
-from qdrant_client import QdrantClient
-from qdrant_client.http import models as qmodels
-
 from config import (
     get_embedding_model,
     get_llm_provider,
@@ -21,6 +18,8 @@ from config import (
 )
 from database import Base, SessionLocal, engine
 from models import RagDataset
+from qdrant_client import QdrantClient
+from qdrant_client.http import models as qmodels
 
 # 创建数据库表（如果不存在）
 Base.metadata.create_all(bind=engine)

@@ -1,7 +1,6 @@
+from config import get_database_url
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-
-from config import get_database_url
 
 SQLALCHEMY_DATABASE_URL = get_database_url()
 

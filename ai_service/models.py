@@ -1,6 +1,6 @@
 # coding: utf-8
-from sqlalchemy import Column, DateTime, Float, Integer, String
 from database import Base
+from sqlalchemy import Column, DateTime, Float, Integer, String
 
 
 class RagDataset(Base):
