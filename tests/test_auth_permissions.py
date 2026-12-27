@@ -78,14 +78,31 @@ def test_pad_role_permission_matrix(accounts, admin_token):
     assert is_denied(call("POST", "/education/pad/review/ai-suggest", student, json={"targetAnswer": "x"}))
 
 
-def test_ai_service_endpoints_public_and_shape():
-    for path in ["/llm-status", "/model-info", "/datasets"]:
+def test_ai_service_requires_auth_and_shape(admin_token):
+    # Only the lightweight status endpoint is public; data and paid model calls are not.
+    for path in ["/model-info", "/datasets", "/query?question=test"]:
         r = requests.get(f"{AI}{path}", timeout=20)
+        assert r.status_code == 401, f"unauthenticated {path}: {r.status_code}"
+
+    auth = headers(admin_token)
+    for path in ["/model-info", "/datasets"]:
+        r = requests.get(f"{AI}{path}", headers=auth, timeout=20)
         assert r.status_code == 200, f"{path}: {r.status_code} {r.text[:200]}"
     status = requests.get(f"{AI}/llm-status", timeout=10).json()
     assert "provider" in status and "onlineModelEnabled" in status
-    model = requests.get(f"{AI}/model-info", timeout=20).json()
+    model = requests.get(f"{AI}/model-info", headers=auth, timeout=20).json()
     assert model.get("status") == "success"
+
+
+def test_ai_admin_operations_reject_teacher(accounts):
+    auth = headers(accounts["teacher_token"])
+    for method, path in [
+        ("POST", "/rag-api/rebuild-index"),
+        ("POST", "/train-prediction-model"),
+        ("DELETE", "/datasets/1"),
+    ]:
+        r = requests.request(method, f"{AI}{path}", headers=auth, timeout=20)
+        assert r.status_code == 403, f"teacher {method} {path}: {r.status_code}"
 
 def test_ai_env_file_injected():
     key = subprocess.run(

@@ -22,6 +22,7 @@ from config import (
 )
 from rag_service import RAGService
 from prediction_service import PredictionService
+from auth_middleware import AIAuthMiddleware
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -34,11 +35,16 @@ os.makedirs(AI_GRADE_RESULT_DIR, exist_ok=True)
 
 # 初始化FastAPI应用
 app = FastAPI(title="本地RAG问答系统")
+app.add_middleware(AIAuthMiddleware)
 
-# 允许跨域请求（方便前端调用）
+# 生产环境经同源 Nginx 代理；跨域仅允许明确的站点和本地开发地址。
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://edu.nrydawang.shop",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -58,6 +64,9 @@ QWEN_VL_MODEL = "qwen-vl-max-latest"
 DEFAULT_AI_QUESTION_COUNT = 12
 MIN_AI_QUESTION_COUNT = 4
 MAX_AI_QUESTION_COUNT = 40
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 单文件最大 20 MiB
+MAX_BATCH_FILES = 10
+UPLOAD_CHUNK_BYTES = 1024 * 1024
 
 ensure_dashscope_api_key()
 
@@ -69,13 +78,23 @@ def _validate_upload_ext(upload_file: UploadFile, allow_ext: tuple[str, ...]) ->
     return ext
 
 
+async def _read_upload_limited(upload_file: UploadFile) -> bytes:
+    """Read at most 20 MiB; reject oversized input instead of exhausting memory."""
+    content = bytearray()
+    while chunk := await upload_file.read(UPLOAD_CHUNK_BYTES):
+        content.extend(chunk)
+        if len(content) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="单个文件不能超过 20 MiB")
+    if not content:
+        raise HTTPException(status_code=400, detail="上传文件为空")
+    return bytes(content)
+
+
 async def _save_upload(upload_file: UploadFile, save_dir: str, allow_ext: tuple[str, ...]) -> str:
     ext = _validate_upload_ext(upload_file, allow_ext)
     filename = f"{uuid.uuid4().hex}{ext}"
     file_path = os.path.join(save_dir, filename)
-    content = await upload_file.read()
-    if not content:
-        raise HTTPException(status_code=400, detail="上传文件为空")
+    content = await _read_upload_limited(upload_file)
     # 对图片上传做二进制校验，避免把HTML/错误页等非图片内容写入后续流程
     if allow_ext == IMAGE_ALLOW_EXT:
         try:
@@ -478,6 +497,8 @@ def _collect_upload_items(file: UploadFile | None, files: List[UploadFile] | Non
         upload_items.extend(files)
     if not upload_items:
         raise HTTPException(status_code=400, detail="请提供要上传的文件")
+    if len(upload_items) > MAX_BATCH_FILES:
+        raise HTTPException(status_code=400, detail="一次最多上传 10 个文件")
 
     dedup_items: List[UploadFile] = []
     seen_keys: set[str] = set()
@@ -514,7 +535,7 @@ async def upload_excel(
             file_path = os.path.join(DATA_DIR, unique_filename)
 
             with open(file_path, "wb") as f:
-                f.write(await upload_item.read())
+                f.write(await _read_upload_limited(upload_item))
 
             result = RAGService.process_file(file_path)
             is_success = isinstance(result, str) and ("成功导入" in result)
@@ -723,7 +744,8 @@ async def train_prediction_model(file: UploadFile = File(..., description="上�
             raise HTTPException(status_code=400, detail="只支持CSV文件格式")
         
         # 训练模型（传入文件对象）
-        result = PredictionService.train_model_from_csv(file.file)
+        content = await _read_upload_limited(file)
+        result = PredictionService.train_model_from_csv(io.BytesIO(content))
         if result.get("status") == "error":
             raise HTTPException(status_code=500, detail=result.get("message", "模型训练失败"))
         return {"status": "success", "message": "模型训练成功", "result": result}

@@ -22,6 +22,7 @@ import eu.bitwalker.useragentutils.UserAgent;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import javax.annotation.PostConstruct;
 
 /**
  * token验证处理
@@ -42,6 +43,15 @@ public class TokenService
     private String secret;
 
     // 令牌有效期（默认30分钟）
+    @PostConstruct
+    public void validateSecret()
+    {
+        if (secret == null || secret.length() < 32)
+        {
+            throw new IllegalStateException("token.secret must contain at least 32 characters");
+        }
+    }
+
     @Value("${token.expireTime}")
     private int expireTime;
 

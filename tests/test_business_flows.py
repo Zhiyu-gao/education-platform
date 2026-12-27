@@ -210,7 +210,7 @@ def test_ai_review_suggestion(accounts, marker):
     assert resp[1].get("suggestedFeedback")
 
 
-def test_ai_score_prediction_endpoint():
+def test_ai_score_prediction_endpoint(admin_token):
     payload = {
         "input_data": {
             "Hours_Studied": 20,
@@ -234,7 +234,7 @@ def test_ai_score_prediction_endpoint():
             "Gender": "Male",
         }
     }
-    r = requests.post(f"{AI}/predict-score", json=payload, timeout=30)
+    r = requests.post(f"{AI}/predict-score", json=payload, headers=headers(admin_token), timeout=30)
     assert r.status_code == 200, f"{r.status_code} {r.text[:300]}"
     body = r.json()
     assert body.get("status") == "success"

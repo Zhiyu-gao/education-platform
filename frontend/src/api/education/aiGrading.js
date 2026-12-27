@@ -10,9 +10,7 @@ export function uploadAiReference(file) {
     method: 'post',
     data: formData,
     headers: {
-      'Content-Type': 'multipart/form-data',
-      isToken: false
-    },
+      'Content-Type': 'multipart/form-data',},
     baseURL: aiBaseURL,
     timeout: 120000
   })
@@ -30,9 +28,7 @@ export function aiGradeSingle({ file, referenceId = '', rubric = '', maxScore = 
     method: 'post',
     data: formData,
     headers: {
-      'Content-Type': 'multipart/form-data',
-      isToken: false
-    },
+      'Content-Type': 'multipart/form-data',},
     baseURL: aiBaseURL,
     timeout: 120000
   })

@@ -13,8 +13,7 @@ export function uploadExcel(file) {
     method: 'post',
     data: formData,
     headers: {
-      'Content-Type': 'multipart/form-data',
-      'isToken': false // 不添加认证信息
+      'Content-Type': 'multipart/form-data'
     },
     baseURL: aiBaseURL,
     timeout: 60000 // 设置60秒超时，处理大文件
@@ -32,9 +31,7 @@ export function uploadExcelFiles(files = []) {
     method: 'post',
     data: formData,
     headers: {
-      'Content-Type': 'multipart/form-data',
-      'isToken': false
-    },
+      'Content-Type': 'multipart/form-data',},
     baseURL: aiBaseURL,
     timeout: 120000
   })
@@ -48,7 +45,6 @@ export function queryQuestion(question) {
     method: 'get',
     params: { question },
     headers: {
-      'isToken': false // 不添加认证信息
     },
     baseURL: aiBaseURL,
     timeout: 60000 // 设置60秒超时，处理复杂查询
@@ -62,7 +58,6 @@ export function getDatasets() {
     url: '/datasets',
     method: 'get',
     headers: {
-      'isToken': false // 不添加认证信息
     },
     baseURL: aiBaseURL,
     timeout: 60000
@@ -76,7 +71,6 @@ export function deleteDataset(datasetId) {
     url: `/datasets/${datasetId}`,
     method: 'delete',
     headers: {
-      'isToken': false // 不添加认证信息
     },
     baseURL: aiBaseURL,
     timeout: 60000
@@ -90,7 +84,6 @@ export function getDatasetDetail(datasetId) {
     url: `/datasets/${datasetId}`,
     method: 'get',
     headers: {
-      'isToken': false // 不添加认证信息
     },
     baseURL: aiBaseURL,
     timeout: 60000
