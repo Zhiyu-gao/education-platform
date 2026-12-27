@@ -1,6 +1,6 @@
 import requests
 
-from conftest import API, AI, call, is_ok
+from conftest import API, AI, call, is_ok, headers
 
 
 def field(item, *names):

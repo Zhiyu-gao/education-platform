@@ -2,7 +2,7 @@ import subprocess
 
 import requests
 
-from conftest import API, AI, call, is_denied, is_ok
+from conftest import API, AI, call, is_denied, is_ok, headers
 
 
 def test_public_captcha_and_health():
