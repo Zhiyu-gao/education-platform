@@ -1,7 +1,5 @@
 <template>
   <div class="edu-auth-page">
-    <div class="bg-glow bg-glow-left"></div>
-    <div class="bg-glow bg-glow-right"></div>
 
     <el-card class="auth-card" shadow="never">
       <div class="auth-header">
@@ -17,7 +15,7 @@
       <el-tabs v-model="activeTab" stretch>
         <el-tab-pane label="登录" name="login">
           <el-form ref="loginRef" :model="loginForm" :rules="loginRules" label-position="top">
-            <div style="margin-bottom: 12px; padding: 9px 11px; border-radius: 8px; background: #eef6ff; color: #36567f; font-size: 12px; line-height: 1.65;">
+            <div style="margin-bottom: 12px; padding: 9px 11px; border-radius: 8px; background: var(--pad-primary-soft); color: var(--pad-text-main); font-size: 12px; line-height: 1.65;">
               面试演示账号：老师 <strong>t_g1c1 / 123456</strong>，学生 <strong>s_g1c1 / 123456</strong>（年级选 1、班级选 1）
               <div style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
                 <el-button size="small" @click="fillDemo('teacher')">填入老师演示账号</el-button>
@@ -310,39 +308,15 @@ function goManagerLogin() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.18), transparent 40%),
-    radial-gradient(circle at 80% 10%, rgba(15, 118, 110, 0.16), transparent 35%),
-    linear-gradient(140deg, #f4fbff 0%, #edf7f7 42%, #f7f9ee 100%);
+  background: var(--pad-bg);
   overflow: hidden;
-}
-
-.bg-glow {
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  filter: blur(48px);
-  opacity: 0.45;
-}
-
-.bg-glow-left {
-  left: -140px;
-  bottom: -180px;
-  background: #0284c7;
-}
-
-.bg-glow-right {
-  right: -140px;
-  top: -180px;
-  background: #0f766e;
 }
 
 .auth-card {
   width: 500px;
   max-width: calc(100vw - 32px);
   border-radius: 16px;
-  border: 1px solid rgba(44, 62, 80, 0.08);
+  border: 1px solid var(--pad-card-border);
   position: relative;
   z-index: 2;
 }
@@ -353,12 +327,12 @@ function goManagerLogin() {
   h1 {
     margin: 0;
     font-size: 28px;
-    color: #17324d;
+    color: var(--pad-title);
   }
 
   p {
     margin: 8px 0 0;
-    color: #4e6a84;
+    color: var(--pad-text-sub);
   }
 }
 

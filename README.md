@@ -108,7 +108,7 @@ flowchart TB
 
 - 前端：Vue 3、Vite、Element Plus、Pinia、Axios
 - 后端：Spring Boot 2.5.x、MyBatis、Redis、MySQL
-- AI 服务：FastAPI、Pandas、Qdrant、DashScope、TensorFlow、scikit-learn
+- AI 服务：FastAPI、Pandas、Qdrant、Ollama（本地 `qwen3.5:4b`）、fastembed（`BAAI/bge-small-zh-v1.5`）、TensorFlow、scikit-learn（DashScope 仍可通过 `LLM_PROVIDER=dashscope` 切换）
 - Python 环境管理：`uv`
 
 ## 安装与启动
@@ -209,11 +209,20 @@ GET  /model-info
 
 优先使用环境变量；未设置时会读取 `ai_service/.env`。
 
-推荐配置：
+完整示例见根目录 `.env.example`，推荐配置：
 
 ```bash
-# DashScope
-DASHSCOPE_API_KEY=your_api_key
+# 生成模型通道：dashscope（通义千问 API）或 local（本机 OpenAI 兼容服务，如 Ollama）
+LLM_PROVIDER=local
+LOCAL_LLM_BASE_URL=http://host.docker.internal:11434/v1
+LOCAL_LLM_MODEL=qwen3.5:4b
+LOCAL_LLM_TIMEOUT=120
+# 检索向量模型（fastembed 本地模型，512 维）
+EMBEDDING_MODEL=BAAI/bge-small-zh-v1.5
+
+# 切回云端时使用
+# LLM_PROVIDER=dashscope
+# DASHSCOPE_API_KEY=your_api_key
 
 # 数据库（二选一）
 EDU_DATABASE_URL=mysql+pymysql://user:password@host:3306/ry-vue
@@ -232,6 +241,24 @@ EDU_DB_PASSWORD=your_password
 - 教师/学生页面统一维护在 `frontend/src/views/education`。
 - 路由统一维护在 `frontend/src/router` 与 `frontend/src/router/education`。
 - AI 推理逻辑仅在 `ai_service`，业务流程与权限逻辑仅在 `backend`。
+
+## 界面主题规范
+
+- 教育模块页面（`auth / pad / rag / prediction / screen`、主控登录页、注册页）统一使用 `frontend/src/assets/styles/pad-theme.scss` 中的 `--pad-*` CSS 变量，不再写死十六进制颜色或彩色渐变。
+- 浅色变量定义在 `:root`，夜间变量定义在 `html.dark`；新增颜色必须同时补齐两套。
+- 主色 `--pad-primary`（浅色 `#1f5fbf` / 夜间 `#5b8dee`），页面底色 `--pad-bg`，卡片 `--pad-card-bg`，`--pad-success` 仅用于成功语义。
+- ECharts 图表颜色从 CSS 变量读取，并监听 `<html>` 的 `class` 变化自动重绘（示例见 `views/education/screen.vue`）。
+- RAG 页面固定 `height: 100vh` 单屏布局，滚动只发生在 `.chat-stream` 和侧栏列表内部。
+
+## 部署与自动化（R7000）
+
+- 远程仓库 `origin` 指向 `/data/git/edu.git`；推送到 `main` 会触发 `/data/ci/pipeline.sh edu`：
+  1. 质量门禁 `scripts/quality_gate.sh`（Maven 单测 + ruff + 前端 eslint + 生产构建）
+  2. 构建镜像、启动容器、HTTP 健康检查
+  3. `pytest tests` 接口回归；任一步失败自动回滚代码到上一提交
+- 状态文件：`/data/ci/status/edu.status`；日志：`/data/ci/logs/edu-*.log`
+- 访问入口：局域网 `http://r7000.local:81`，公网 `https://edu.nrydawang.shop`
+- 演示账号：管理端 `zhiyu / Aa451145473`；Pad 老师 `t_g1c1 / 123456`；Pad 学生 `s_g1c1 / 123456`
 
 ## 贡献指南
 

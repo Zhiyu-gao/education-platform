@@ -23,7 +23,7 @@
               <div class="panel-title">主控制台账号登录</div>
             </template>
 
-            <div style="margin-bottom: 12px; padding: 9px 11px; border-radius: 8px; background: #eef6ff; color: #36567f; font-size: 12px; line-height: 1.65;">
+            <div style="margin-bottom: 12px; padding: 9px 11px; border-radius: 8px; background: var(--pad-primary-soft); color: var(--pad-text-main); font-size: 12px; line-height: 1.65;">
               面试演示账号已预填：<strong>zhiyu</strong> / <strong>Aa451145473</strong>，直接点击下方“登 录”即可。
             </div>
 
@@ -240,16 +240,18 @@ getCookie()
 </script>
 
 <style scoped>
+/* 统一复用全局主题变量（assets/styles/pad-theme.scss），浅色/夜间只在这里维护一份 */
 .login-page {
-  --c-text: #1f2f46;
-  --c-text-soft: #5f7491;
-  --c-border: #d8e4f1;
-  --c-surface: #ffffff;
-  --c-accent: #1f7aff;
-  --c-accent-2: #10a6a6;
-  --c-accent-soft: #e7f3ff;
+  --c-text: var(--pad-text-main);
+  --c-text-soft: var(--pad-text-sub);
+  --c-border: var(--pad-border);
+  --c-surface: var(--pad-card-bg);
+  --c-accent: var(--pad-primary);
+  --c-accent-soft: var(--pad-primary-soft);
+  --c-soft: var(--pad-hover);
+  --c-page-bg: var(--pad-bg);
   min-height: 100vh;
-  background: linear-gradient(180deg, #f1f7ff 0%, #f7fbff 100%);
+  background: var(--c-page-bg);
   color: var(--c-text);
 }
 
@@ -281,7 +283,7 @@ getCookie()
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--c-accent), var(--c-accent-2));
+  background: var(--c-accent);
   color: #fff;
   display: grid;
   place-items: center;
@@ -305,7 +307,7 @@ getCookie()
 
 .btn {
   border: 1px solid var(--c-border);
-  background: #f6fafd;
+  background: var(--c-soft);
   color: var(--c-text);
   border-radius: 12px;
   padding: 10px 18px;
@@ -315,7 +317,7 @@ getCookie()
 
 .btn.primary {
   color: #fff;
-  background: linear-gradient(135deg, var(--c-accent), var(--c-accent-2));
+  background: var(--c-accent);
   border-color: transparent;
 }
 
@@ -467,8 +469,8 @@ getCookie()
 
 .feature-card:hover {
   transform: translateY(-4px);
-  border-color: #c2d8ee;
-  box-shadow: 0 14px 30px rgba(34, 60, 110, 0.08);
+  border-color: var(--c-border);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
 }
 
 .feature-icon {
@@ -494,12 +496,14 @@ getCookie()
   line-height: 1.6;
 }
 
-.lavender { background: #e8f1ff; }
-.mint { background: #e6f8f5; }
-.lilac { background: #edf3ff; }
-.sand { background: #f2f4ff; }
-.sky { background: #e8f6ff; }
-.rose { background: #e9f8ff; }
+.lavender,
+.mint,
+.lilac,
+.sand,
+.sky,
+.rose {
+  background: var(--c-accent-soft);
+}
 
 @media (max-width: 1280px) {
   .feature-card {

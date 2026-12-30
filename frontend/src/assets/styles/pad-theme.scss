@@ -1,34 +1,88 @@
-/* Pad 端统一视觉主题：auth / pad / rag / prediction / legacy dashboard */
+/* Pad 端统一视觉主题：auth / pad / rag / prediction / legacy dashboard
+   设计原则：中性灰底 + 单一深蓝主色，去掉彩色光晕/多色渐变；html.dark 完整适配 */
 
 :root {
-  --pad-bg-a: #f3f7fb;
-  --pad-bg-b: #edf6f4;
-  --pad-bg-c: #f6f8ef;
-  --pad-card-bg: rgba(255, 255, 255, 0.9);
+  --pad-bg: #f4f5f7;
+  --pad-card-bg: #ffffff;
   --pad-card-border: rgba(15, 23, 42, 0.08);
-  --pad-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-  --pad-shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
-  --pad-primary-1: #0f766e;
-  --pad-primary-2: #0284c7;
-  --pad-accent: #f59e0b;
-  --pad-text-main: #0f172a;
-  --pad-text-sub: #475569;
-  --pad-radius-lg: 18px;
-  --pad-radius-md: 14px;
+  --pad-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.05);
+  --pad-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --pad-primary: #1f5fbf;
+  --pad-primary-soft: #eaf1fb;
+  --pad-primary-border: #c6d7ee;
+  --pad-accent: #b45309;
+  --pad-success: #15803d;
+  --pad-text-main: #1f2937;
+  --pad-text-sub: #64748b;
+  --pad-title: #111827;
+  --pad-panel-bg: #ffffff;
+  --pad-panel-soft: #f7f8fa;
+  --pad-border: #e5e7eb;
+  --pad-border-soft: #eef0f3;
+  --pad-hover: #f3f6fa;
+  --pad-active-bg: #eaf1fb;
+  --pad-active-border: #c6d7ee;
+  --pad-table-head-bg: #f3f4f6;
+  --pad-table-hover: #f8fafc;
+  --pad-input-bg: #ffffff;
+  --pad-input-border: rgba(15, 23, 42, 0.12);
+  --pad-input-focus: rgba(31, 95, 191, 0.28);
+  --pad-radius-lg: 12px;
+  --pad-radius-md: 10px;
 }
 
+html.dark {
+  --pad-bg: #11141a;
+  --pad-card-bg: #1a1f28;
+  --pad-card-border: rgba(255, 255, 255, 0.08);
+  --pad-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --pad-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --pad-primary: #5b8dee;
+  --pad-primary-soft: rgba(91, 141, 238, 0.14);
+  --pad-primary-border: rgba(91, 141, 238, 0.4);
+  --pad-accent: #d97706;
+  --pad-success: #2a9d6a;
+  --pad-text-main: #e5e7eb;
+  --pad-text-sub: #9aa4b2;
+  --pad-title: #f3f4f6;
+  --pad-panel-bg: #161b23;
+  --pad-panel-soft: #141920;
+  --pad-border: rgba(255, 255, 255, 0.12);
+  --pad-border-soft: rgba(255, 255, 255, 0.07);
+  --pad-hover: #222833;
+  --pad-active-bg: rgba(91, 141, 238, 0.16);
+  --pad-active-border: rgba(91, 141, 238, 0.45);
+  --pad-table-head-bg: #222833;
+  --pad-table-hover: #232a36;
+  --pad-input-bg: #141920;
+  --pad-input-border: rgba(255, 255, 255, 0.12);
+  --pad-input-focus: rgba(91, 141, 238, 0.45);
+}
+
+html.dark body {
+  background-color: var(--pad-bg);
+}
+
+/* 页面底色：统一中性灰，夜间自动变深 */
 .edu-auth-page,
 .pad-page,
 .rag-shell,
 .prediction-container,
 .pad-fullscreen,
 .login-container,
+.login-page {
+  color: var(--pad-text-main) !important;
+  background: var(--pad-bg) !important;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
 .home {
   color: var(--pad-text-main) !important;
-  background:
-    radial-gradient(circle at 14% 12%, rgba(2, 132, 199, 0.14) 0, transparent 30%),
-    radial-gradient(circle at 86% 10%, rgba(15, 118, 110, 0.12) 0, transparent 28%),
-    linear-gradient(150deg, var(--pad-bg-a) 0%, var(--pad-bg-b) 52%, var(--pad-bg-c) 100%) !important;
+  background: var(--pad-card-bg) !important;
+  border: 1px solid var(--pad-card-border) !important;
+  border-radius: var(--pad-radius-lg) !important;
+  box-shadow: var(--pad-shadow-soft) !important;
 }
 
 .edu-auth-page .auth-card,
@@ -43,10 +97,9 @@
   background: var(--pad-card-bg) !important;
   border: 1px solid var(--pad-card-border) !important;
   box-shadow: var(--pad-shadow) !important;
-  backdrop-filter: blur(10px);
 }
 
-/* Ensure readable foreground colors on light card backgrounds */
+/* 卡片内前景色统一跟随变量 */
 .edu-auth-page .el-card,
 .pad-page .el-card,
 .rag-shell .el-card,
@@ -72,17 +125,12 @@
   color: var(--pad-text-main) !important;
 }
 
-.pad-page .pad-header {
-  border-radius: var(--pad-radius-lg) !important;
-  padding: 12px 18px !important;
-}
-
 .pad-page .pad-header h2,
 .prediction-container .page-title,
 .rag-shell .chat-title-wrap h1,
 .edu-auth-page .auth-header h1 {
-  letter-spacing: 0.5px;
-  color: #0b3b51 !important;
+  letter-spacing: 0.2px;
+  color: var(--pad-title) !important;
 }
 
 .pad-page .pad-header p,
@@ -92,30 +140,76 @@
   color: var(--pad-text-sub) !important;
 }
 
+/* Tabs */
+.pad-page .el-tabs__item,
+.prediction-container .el-tabs__item,
+.edu-auth-page .el-tabs__item {
+  color: var(--pad-text-sub) !important;
+}
+
 .pad-page .el-tabs__item.is-active,
 .prediction-container .el-tabs__item.is-active,
 .edu-auth-page .el-tabs__item.is-active {
-  color: var(--pad-primary-1) !important;
+  color: var(--pad-primary) !important;
   font-weight: 700;
 }
 
 .pad-page .el-tabs__active-bar,
 .prediction-container .el-tabs__active-bar,
 .edu-auth-page .el-tabs__active-bar {
-  background: linear-gradient(90deg, var(--pad-primary-1), var(--pad-primary-2)) !important;
+  background: var(--pad-primary) !important;
   height: 3px !important;
   border-radius: 2px;
 }
 
+.pad-page .el-tabs__nav-wrap::after,
+.prediction-container .el-tabs__nav-wrap::after,
+.edu-auth-page .el-tabs__nav-wrap::after {
+  background-color: var(--pad-border-soft) !important;
+}
+
+/* 按钮：纯色主色，不做渐变 */
 .pad-page .el-button--primary,
 .rag-shell .el-button--primary,
 .prediction-container .el-button--primary,
 .edu-auth-page .el-button--primary,
 .home .el-button--primary {
   color: #ffffff !important;
-  border: none !important;
-  background: linear-gradient(120deg, var(--pad-primary-1), var(--pad-primary-2)) !important;
-  box-shadow: 0 10px 20px rgba(2, 132, 199, 0.22);
+  border-color: var(--pad-primary) !important;
+  background: var(--pad-primary) !important;
+  box-shadow: 0 1px 3px rgba(31, 95, 191, 0.22);
+}
+
+.pad-page .el-button--primary:hover,
+.pad-page .el-button--primary:focus,
+.rag-shell .el-button--primary:hover,
+.prediction-container .el-button--primary:hover,
+.edu-auth-page .el-button--primary:hover,
+.edu-auth-page .el-button--primary:focus,
+.home .el-button--primary:hover {
+  background: var(--pad-primary) !important;
+  border-color: var(--pad-primary) !important;
+  filter: brightness(1.08);
+}
+
+.pad-page .el-button--primary.is-plain,
+.rag-shell .el-button--primary.is-plain,
+.prediction-container .el-button--primary.is-plain,
+.edu-auth-page .el-button--primary.is-plain,
+.home .el-button--primary.is-plain {
+  color: var(--pad-primary) !important;
+  background: var(--pad-primary-soft) !important;
+  border-color: var(--pad-primary-border) !important;
+  box-shadow: none;
+}
+
+.pad-page .el-button--primary.is-plain:hover,
+.rag-shell .el-button--primary.is-plain:hover,
+.prediction-container .el-button--primary.is-plain:hover,
+.edu-auth-page .el-button--primary.is-plain:hover {
+  color: #ffffff !important;
+  background: var(--pad-primary) !important;
+  border-color: var(--pad-primary) !important;
 }
 
 .pad-page .el-button--success,
@@ -123,80 +217,112 @@
 .edu-auth-page .el-button--success,
 .home .el-button--success {
   color: #ffffff !important;
-  border: none !important;
-  background: linear-gradient(120deg, #15803d, #16a34a) !important;
-  box-shadow: 0 10px 20px rgba(22, 163, 74, 0.2);
+  border-color: var(--pad-success) !important;
+  background: var(--pad-success) !important;
+  box-shadow: none;
 }
 
-.pad-page .el-button--primary:hover,
-.pad-page .el-button--success:hover,
-.rag-shell .el-button--primary:hover,
-.prediction-container .el-button--primary:hover,
-.edu-auth-page .el-button--primary:hover,
-.edu-auth-page .el-button--success:hover {
-  transform: translateY(-1px);
+.pad-page .el-button--success.is-plain,
+.prediction-container .el-button--success.is-plain,
+.edu-auth-page .el-button--success.is-plain,
+.home .el-button--success.is-plain {
+  color: var(--pad-success) !important;
+  background: transparent !important;
+  border-color: var(--pad-success) !important;
 }
 
+/* 输入框 / 选择器 */
 .pad-page .el-input__wrapper,
 .pad-page .el-textarea__inner,
+.pad-page .el-select__wrapper,
 .rag-shell .el-input__wrapper,
 .rag-shell .el-textarea__inner,
+.rag-shell .el-select__wrapper,
 .prediction-container .el-input__wrapper,
 .prediction-container .el-textarea__inner,
+.prediction-container .el-select__wrapper,
 .prediction-container .el-input-number,
 .edu-auth-page .el-input__wrapper,
-.home .el-input__wrapper {
-  border-radius: 12px !important;
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08) inset !important;
-  background: rgba(255, 255, 255, 0.94) !important;
+.edu-auth-page .el-textarea__inner,
+.edu-auth-page .el-select__wrapper,
+.home .el-input__wrapper,
+.home .el-select__wrapper {
+  border-radius: 8px !important;
+  box-shadow: 0 0 0 1px var(--pad-input-border) inset !important;
+  background: var(--pad-input-bg) !important;
 }
 
 .pad-page .el-input__wrapper.is-focus,
 .pad-page .el-textarea__inner:focus,
+.pad-page .el-select__wrapper.is-focused,
 .rag-shell .el-input__wrapper.is-focus,
 .rag-shell .el-textarea__inner:focus,
+.rag-shell .el-select__wrapper.is-focused,
 .prediction-container .el-input__wrapper.is-focus,
 .prediction-container .el-textarea__inner:focus,
-.edu-auth-page .el-input__wrapper.is-focus {
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2) !important;
+.prediction-container .el-select__wrapper.is-focused,
+.edu-auth-page .el-input__wrapper.is-focus,
+.edu-auth-page .el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--pad-primary) inset, 0 0 0 3px var(--pad-input-focus) !important;
 }
 
-.home .el-tag--primary {
-  border-color: rgba(2, 132, 199, 0.25) !important;
-  color: #0b5f86 !important;
-  background: rgba(2, 132, 199, 0.08) !important;
+.pad-page .el-input__inner::placeholder,
+.rag-shell .el-input__inner::placeholder,
+.prediction-container .el-input__inner::placeholder,
+.edu-auth-page .el-input__inner::placeholder {
+  color: var(--pad-text-sub) !important;
 }
 
+/* 表格：用 Element Plus 表格变量做整体适配（浅/深自动跟随） */
 .pad-page .el-table,
 .prediction-container .el-table {
+  --el-table-bg-color: var(--pad-panel-bg);
+  --el-table-tr-bg-color: var(--pad-panel-bg);
+  --el-table-header-bg-color: var(--pad-table-head-bg);
+  --el-table-row-hover-bg-color: var(--pad-table-hover);
+  --el-table-text-color: var(--pad-text-main);
+  --el-table-header-text-color: var(--pad-text-main);
+  --el-table-border-color: var(--pad-border-soft);
+  --el-table-expanded-cell-bg-color: var(--pad-panel-bg);
   border-radius: var(--pad-radius-md);
   overflow: hidden;
 }
 
 .pad-page .el-table th.el-table__cell,
 .prediction-container .el-table th.el-table__cell {
-  background: #f0f7fb !important;
-  color: #0f172a;
+  background: var(--pad-table-head-bg) !important;
+  color: var(--pad-text-main) !important;
 }
 
 .pad-page .el-table tr:hover > td.el-table__cell,
 .prediction-container .el-table tr:hover > td.el-table__cell {
-  background: #f7fcff !important;
+  background: var(--pad-table-hover) !important;
 }
 
+.home .el-tag--primary {
+  border-color: var(--pad-primary-border) !important;
+  color: var(--pad-primary) !important;
+  background: var(--pad-primary-soft) !important;
+}
+
+.prediction-container .el-divider__text {
+  color: var(--pad-title) !important;
+}
+
+/* RAG 聊天区 */
 .rag-shell .chat-stream {
-  background:
-    linear-gradient(180deg, rgba(251, 253, 255, 0.95) 0%, rgba(245, 249, 252, 0.95) 100%) !important;
+  background: var(--pad-panel-soft) !important;
 }
 
 .rag-shell .chat-row.is-user .chat-bubble {
-  background: linear-gradient(135deg, #0f766e, #0284c7) !important;
+  background: var(--pad-primary) !important;
   color: #ffffff !important;
 }
 
 .rag-shell .chat-row.is-ai .chat-bubble {
-  background: #ffffff !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  background: var(--pad-card-bg) !important;
+  border-color: var(--pad-border) !important;
+  color: var(--pad-text-main) !important;
 }
 
 .prediction-container .main-card,
@@ -207,18 +333,13 @@
 }
 
 .prediction-container .alert-section {
-  border-radius: 12px !important;
-}
-
-.pad-page .bottom-actions {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
-  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+  border-radius: var(--pad-radius-md) !important;
 }
 
 .pad-page .message-post,
 .pad-page .chart-card {
   box-shadow: var(--pad-shadow-soft);
+  border-color: var(--pad-card-border);
 }
 
 @media (max-width: 992px) {

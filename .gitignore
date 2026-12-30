@@ -44,3 +44,7 @@ backend/*.csv
 ._*
 *.bak*
 *.bak-*
+
+# macOS metadata
+.DS_Store
+**/._*

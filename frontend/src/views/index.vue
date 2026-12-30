@@ -648,21 +648,21 @@ async function goToFunction(key) {
 .home {
   padding: 24px;
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  color: #334155;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  color: var(--pad-text-main);
+  border-radius: 12px;
+  background: var(--pad-card-bg);
+  border: 1px solid var(--pad-card-border);
   
   h1 {
     font-size: 36px;
     margin-bottom: 10px;
-    color: #0b3b51;
+    color: var(--pad-title);
   }
   
   h2 {
     font-size: 24px;
     margin-bottom: 15px;
-    color: #163f57;
+    color: var(--pad-title);
   }
   
   .feature-card {
@@ -679,11 +679,11 @@ async function goToFunction(key) {
       align-items: center;
       font-size: 18px;
       font-weight: 500;
-      color: #0f172a;
+      color: var(--pad-text-main);
       
       i {
         margin-right: 8px;
-        color: #0284c7;
+        color: var(--pad-primary);
       }
     }
     
@@ -702,7 +702,7 @@ async function goToFunction(key) {
           
           &::before {
             content: "•";
-            color: #0f766e;
+            color: var(--pad-primary);
             position: absolute;
             left: 0;
             font-size: 18px;
@@ -729,30 +729,30 @@ async function goToFunction(key) {
   }
 
   .arch-node {
-    background: #f8fafc;
-    border: 1px solid #dbeafe;
+    background: var(--pad-panel-soft);
+    border: 1px solid var(--pad-border);
     border-radius: 8px;
     padding: 10px 12px;
     text-align: center;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--pad-text-main);
   }
 
   .arch-node.strong {
-    background: #e0f2fe;
-    border-color: #7dd3fc;
+    background: var(--pad-primary-soft);
+    border-color: var(--pad-primary-border);
   }
 
   .arch-arrow {
     text-align: center;
-    color: #0f766e;
+    color: var(--pad-primary);
     font-size: 18px;
     line-height: 1;
   }
 
   .arch-group {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--pad-panel-soft);
+    border: 1px solid var(--pad-border);
     border-radius: 8px;
     padding: 10px 12px;
     display: flex;
@@ -762,7 +762,7 @@ async function goToFunction(key) {
     h4 {
       margin: 0 0 6px 0;
       width: 100%;
-      color: #0f172a;
+      color: var(--pad-text-main);
       font-size: 14px;
     }
   }
@@ -771,7 +771,7 @@ async function goToFunction(key) {
     p {
       margin: 0;
       font-size: 13px;
-      color: #475569;
+      color: var(--pad-text-sub);
       line-height: 1.5;
     }
   }
@@ -783,20 +783,20 @@ async function goToFunction(key) {
   }
 
   .perm-level {
-    background: #f8fafc;
-    border-left: 4px solid #0ea5e9;
+    background: var(--pad-panel-soft);
+    border-left: 4px solid var(--pad-primary);
     border-radius: 8px;
     padding: 10px 12px;
 
     h4 {
       margin: 0 0 6px 0;
-      color: #0f172a;
+      color: var(--pad-text-main);
       font-size: 14px;
     }
 
     p {
       margin: 0;
-      color: #475569;
+      color: var(--pad-text-sub);
       font-size: 13px;
       line-height: 1.5;
     }
@@ -824,28 +824,28 @@ async function goToFunction(key) {
   }
 
   .note-item {
-    border: 1px solid #dceaf6;
+    border: 1px solid var(--pad-border);
     border-radius: 10px;
     padding: 10px;
     margin-bottom: 10px;
-    background: #f9fcff;
+    background: var(--pad-panel-soft);
   }
 
   .note-title {
     font-size: 15px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--pad-text-main);
   }
 
   .note-meta {
     margin-top: 4px;
     margin-bottom: 8px;
     font-size: 12px;
-    color: #64748b;
+    color: var(--pad-text-sub);
   }
 
   .note-content {
-    color: #334155;
+    color: var(--pad-text-main);
     white-space: pre-wrap;
     line-height: 1.6;
     margin-bottom: 8px;
@@ -857,13 +857,13 @@ async function goToFunction(key) {
 
   .note-reply-list {
     margin-top: 6px;
-    border-top: 1px dashed #dbe7f4;
+    border-top: 1px dashed var(--pad-border);
     padding-top: 6px;
   }
 
   .note-reply-item {
     font-size: 13px;
-    color: #3b4f63;
+    color: var(--pad-text-main);
     margin-bottom: 4px;
   }
 

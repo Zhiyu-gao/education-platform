@@ -7,6 +7,8 @@
           <p>按角色展示任务：管理者（全量管理）、老师（布置作业/考试）、学生（完成作业/查看成绩）</p>
         </div>
         <div class="pad-header-actions">
+          <el-button v-if="isTeacher || isStudent" type="primary" @click="goTo('/education/rag')">AI 智能问答（RAG）</el-button>
+          <el-button v-if="isTeacher || isStudent" type="primary" plain @click="goTo('/education/prediction')">AI 成绩预测</el-button>
           <el-button @click="openProfileDialog">个人信息</el-button>
           <el-button type="danger" plain @click="handleLogout">退出登录</el-button>
         </div>
@@ -614,10 +616,11 @@
                 v-if="reviewAnswerImageUrl"
                 :src="reviewAnswerImageUrl"
                 fit="contain"
-                style="width: 100%; height: 160px; border: 1px solid #dbe2ea; border-radius: 8px;"
+                class="review-answer-image"
+                style="width: 100%; height: 160px;"
                 :preview-src-list="[reviewAnswerImageUrl]"
               />
-              <span v-else style="color: #94a3b8;">未检测到图片作答</span>
+              <span v-else style="color: var(--pad-text-sub);">未检测到图片作答</span>
             </el-form-item>
             <el-form-item label="批注图片">
               <input type="file" accept="image/*" @change="handleReviewImageUpload" />
@@ -647,7 +650,7 @@
             </el-form-item>
             <el-form-item label="批改结果图">
               <el-button size="small" @click="exportReviewCanvas">下载预览图</el-button>
-              <span v-if="reviewForm.reviewImageUrl" style="margin-left: 8px; color: #64748b;">已绑定批改图</span>
+              <span v-if="reviewForm.reviewImageUrl" style="margin-left: 8px; color: var(--pad-text-sub);">已绑定批改图</span>
             </el-form-item>
           </el-form>
         </el-col>
@@ -673,11 +676,6 @@
         <el-button type="primary" @click="handleSubmitReview">提交批改</el-button>
       </template>
     </el-dialog>
-
-    <div class="bottom-actions" v-if="isTeacher || isStudent">
-      <el-button type="primary" plain @click="goTo('/education/rag')">AI 智能问答（RAG）</el-button>
-      <el-button type="success" plain @click="goTo('/education/prediction')">AI 成绩预测</el-button>
-    </div>
 
     <el-dialog v-model="profileDialogVisible" title="个人信息" width="520px">
       <el-descriptions :column="1" border>
@@ -2038,16 +2036,20 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.pad-page { padding: 16px 16px 92px; }
+.pad-page { padding: 16px; }
 .pad-header { margin-bottom: 16px; }
 .pad-header-main {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .pad-header-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -2063,12 +2065,12 @@ onBeforeUnmount(() => {
   min-height: 480px;
 }
 .chat-contact-pane {
-  border: 1px solid #d7e7f3;
-  border-radius: 10px;
+  border: 1px solid var(--pad-border);
+  border-radius: var(--pad-radius-md);
   padding: 10px;
   overflow-y: auto;
   max-height: 560px;
-  background: #f8fcff;
+  background: var(--pad-panel-soft);
 }
 .chat-mode-bar {
   margin-bottom: 8px;
@@ -2086,11 +2088,11 @@ onBeforeUnmount(() => {
   transition: all 0.2s ease;
 }
 .chat-contact-item:hover {
-  background: #edf7ff;
+  background: var(--pad-hover);
 }
 .chat-contact-item.active {
-  background: #e3f1ff;
-  border: 1px solid #b8d8f4;
+  background: var(--pad-active-bg);
+  border: 1px solid var(--pad-active-border);
 }
 .chat-avatar {
   width: 36px;
@@ -2100,33 +2102,33 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  color: #265d7f;
-  background: linear-gradient(145deg, #e6f4ff 0%, #d7ecff 100%);
+  color: var(--pad-primary);
+  background: var(--pad-primary-soft);
 }
 .chat-contact-text strong {
   display: block;
-  color: #1f3346;
+  color: var(--pad-text-main);
   font-size: 14px;
 }
 .chat-contact-text span {
   display: block;
   margin-top: 2px;
-  color: #6a879d;
+  color: var(--pad-text-sub);
   font-size: 12px;
 }
 .chat-main-pane {
-  border: 1px solid #d7e7f3;
-  border-radius: 10px;
+  border: 1px solid var(--pad-border);
+  border-radius: var(--pad-radius-md);
   display: flex;
   flex-direction: column;
-  background: #f6fbff;
+  background: var(--pad-panel-bg);
 }
 .chat-empty {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #69859b;
+  color: var(--pad-text-sub);
 }
 .chat-message-list {
   flex: 1;
@@ -2136,10 +2138,10 @@ onBeforeUnmount(() => {
 }
 .chat-main-top {
   padding: 10px 12px;
-  border-bottom: 1px solid #d7e7f3;
-  color: #35566e;
+  border-bottom: 1px solid var(--pad-border-soft);
+  color: var(--pad-text-main);
   font-weight: 600;
-  background: #f9fcff;
+  background: var(--pad-panel-soft);
 }
 .chat-message-row {
   display: flex;
@@ -2150,42 +2152,42 @@ onBeforeUnmount(() => {
 }
 .chat-bubble {
   max-width: 72%;
-  background: #fff;
-  border: 1px solid #dbe8f4;
-  border-radius: 12px;
+  background: var(--pad-card-bg);
+  border: 1px solid var(--pad-border);
+  border-radius: 10px;
   padding: 8px 10px;
 }
 .chat-message-row.self .chat-bubble {
-  background: #dff0ff;
-  border-color: #b9d9f5;
+  background: var(--pad-primary-soft);
+  border-color: var(--pad-primary-border);
 }
 .chat-bubble p {
   margin: 0;
   white-space: pre-wrap;
-  color: #243c52;
+  color: var(--pad-text-main);
   line-height: 1.45;
 }
 .chat-sender-name {
   display: inline-block;
   margin-bottom: 4px;
-  color: #1884d8;
+  color: var(--pad-primary);
   cursor: pointer;
 }
 .chat-bubble span {
   display: block;
   margin-top: 4px;
   font-size: 12px;
-  color: #6b879d;
+  color: var(--pad-text-sub);
 }
 .chat-editor {
-  border-top: 1px solid #d7e7f3;
+  border-top: 1px solid var(--pad-border-soft);
   padding: 10px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 86px;
   gap: 10px;
   align-items: end;
-  background: #fff;
-  border-radius: 0 0 10px 10px;
+  background: var(--pad-panel-bg);
+  border-radius: 0 0 var(--pad-radius-md) var(--pad-radius-md);
 }
 .visual-grid {
   display: grid;
@@ -2205,9 +2207,9 @@ onBeforeUnmount(() => {
 }
 .review-canvas-panel {
   margin-top: 8px;
-  border: 1px solid #dbe2ea;
-  border-radius: 10px;
-  background: #ffffff;
+  border: 1px solid var(--pad-border);
+  border-radius: var(--pad-radius-md);
+  background: var(--pad-card-bg);
 }
 .review-toolbar {
   display: flex;
@@ -2215,7 +2217,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-bottom: 1px solid #e5eaf3;
+  border-bottom: 1px solid var(--pad-border-soft);
 }
 .review-canvas-wrap {
   padding: 12px;
@@ -2223,24 +2225,15 @@ onBeforeUnmount(() => {
 .review-canvas {
   width: 100%;
   max-width: 100%;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--pad-border);
   border-radius: 8px;
-  background: #f8fafc;
+  background: var(--pad-panel-soft);
   cursor: crosshair;
 }
-.bottom-actions {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 30;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.94);
-  border-top: 1px solid #e5e7eb;
-  backdrop-filter: blur(8px);
+.review-answer-image {
+  border: 1px solid var(--pad-border);
+  border-radius: 8px;
+  background: var(--pad-panel-soft);
 }
 @media (max-width: 992px) {
   .visual-grid {

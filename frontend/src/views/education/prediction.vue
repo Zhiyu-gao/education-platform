@@ -1,10 +1,5 @@
 <template>
   <div class="prediction-container">
-    <!-- 装饰性背景元素 -->
-    <div class="bg-decoration bg-decoration-1"></div>
-    <div class="bg-decoration bg-decoration-2"></div>
-    <div class="bg-decoration bg-decoration-3"></div>
-    
     <div class="prediction-header">
       <h2 class="page-title">学生成绩预测系统</h2>
       <p class="page-description">基于深度学习模型，预测学生的学习成绩表现</p>
@@ -196,7 +191,7 @@
             >
               请填写学生相关信息，系统将预测其可能的学习成绩。
               <br>
-              <span style="color: #0f766e; font-weight: 600;">当前表单已填充基于 StudentPerformanceFactors.csv 的示例数据</span>
+              <span style="color: var(--pad-primary); font-weight: 600;">当前表单已填充基于 StudentPerformanceFactors.csv 的示例数据</span>
             </el-alert>
             
             <el-form :model="predictForm" label-width="180px" class="predict-form">
@@ -622,38 +617,6 @@ onMounted(() => {
   overflow: hidden;
 }
 
-.bg-decoration {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.14;
-  z-index: 0;
-}
-
-.bg-decoration-1 {
-  width: 280px;
-  height: 280px;
-  background: #0ea5e9;
-  top: 8%;
-  left: 4%;
-}
-
-.bg-decoration-2 {
-  width: 320px;
-  height: 320px;
-  background: #14b8a6;
-  bottom: 8%;
-  right: 6%;
-}
-
-.bg-decoration-3 {
-  width: 220px;
-  height: 220px;
-  background: #f59e0b;
-  top: 45%;
-  right: 26%;
-}
-
 .prediction-header {
   margin-bottom: 22px;
   text-align: center;
@@ -665,12 +628,12 @@ onMounted(() => {
   font-size: 30px;
   font-weight: 700;
   margin-bottom: 10px;
-  color: #0b3b51;
+  color: var(--pad-title);
 }
 
 .page-description {
   font-size: 15px;
-  color: #475569;
+  color: var(--pad-text-sub);
   margin: 0 auto;
 }
 
@@ -710,7 +673,7 @@ onMounted(() => {
 :deep(.el-form-item__label) {
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--pad-text-main);
 }
 
 .form-input,
@@ -739,7 +702,7 @@ onMounted(() => {
 :deep(.el-divider__text) {
   font-size: 17px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--pad-title);
   background-color: transparent;
   padding: 0 14px;
 }
@@ -769,13 +732,13 @@ onMounted(() => {
 
 .layer-card {
   border-radius: 12px;
-  border-left: 4px solid #0284c7;
+  border-left: 4px solid var(--pad-primary);
 }
 
 .card-header {
   font-weight: 700;
   font-size: 15px;
-  color: #0f172a;
+  color: var(--pad-text-main);
 }
 
 .model-card,
@@ -802,7 +765,7 @@ onMounted(() => {
   width: 148px;
   height: 148px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0f766e, #0284c7);
+  background: var(--pad-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -810,7 +773,7 @@ onMounted(() => {
   font-size: 44px;
   font-weight: 700;
   margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.28);
+  box-shadow: 0 8px 24px rgba(31, 95, 191, 0.24);
 }
 
 .score-assessment {
