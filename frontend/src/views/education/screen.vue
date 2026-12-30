@@ -152,6 +152,7 @@ function buildOptions(t) {
 
   return {
     schoolBar: {
+      animation: false,
       grid: { left: 40, right: 16, top: 24, bottom: 26 },
       tooltip,
       xAxis: axisX(['上海一小', '上海二小', '深圳总校', '杭州一小', '广州一小']),
@@ -159,6 +160,7 @@ function buildOptions(t) {
       series: [{ type: 'bar', data: [2312, 2146, 1920, 1780, 1650], barWidth: 34, itemStyle: { color: t.primary, borderRadius: [4, 4, 0, 0] } }]
     },
     channelBar: {
+      animation: false,
       grid: { left: 90, right: 30, top: 24, bottom: 24 },
       tooltip,
       xAxis: { type: 'value', ...axisCommon(t) },
@@ -166,6 +168,7 @@ function buildOptions(t) {
       series: [{ type: 'bar', data: [1650, 590, 2070, 1840, 640], barWidth: 18, itemStyle: { color: t.sky, borderRadius: [0, 4, 4, 0] } }]
     },
     typePie: {
+      animation: false,
       tooltip: { trigger: 'item', backgroundColor: t.panel, borderColor: t.border, textStyle: { color: t.text } },
       legend: { bottom: 0, ...legendCommon(t) },
       color: [t.primary, t.sky, t.amber, t.slate],
@@ -184,6 +187,7 @@ function buildOptions(t) {
       }]
     },
     sourceStack: {
+      animation: false,
       tooltip,
       legend: { top: 0, right: 0, ...legendCommon(t) },
       grid: { left: 40, right: 20, top: 40, bottom: 24 },
@@ -195,6 +199,7 @@ function buildOptions(t) {
       ]
     },
     monthTrend: {
+      animation: false,
       tooltip,
       legend: { top: 0, right: 0, ...legendCommon(t) },
       grid: { left: 40, right: 20, top: 38, bottom: 24 },
@@ -206,6 +211,7 @@ function buildOptions(t) {
       ]
     },
     yearCompare: {
+      animation: false,
       tooltip,
       legend: { top: 0, right: 0, ...legendCommon(t) },
       grid: { left: 40, right: 20, top: 38, bottom: 24 },
