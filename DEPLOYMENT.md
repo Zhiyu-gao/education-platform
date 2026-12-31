@@ -19,7 +19,7 @@ host `node_modules`, host Python packages, or an already-built frontend.
 
 ## Deployment
 
-Pushing `main` to the R7000 Git remote triggers `/data/ci/pipeline.sh`.
+Pushing `main` to GitHub (`git push origin main`) triggers the `Deploy to R7000` GitHub Actions workflow. The repository-level self-hosted runner on R7000 invokes `/data/ci/deploy.sh <project>`, which fetches `main` from GitHub, acquires the per-project lock, skips already-deployed commits, and runs `/data/ci/pipeline.sh`.
 The pipeline uses a per-project lock and performs these steps in order:
 
 1. Static checks, unit tests where available, and a clean frontend production build.
