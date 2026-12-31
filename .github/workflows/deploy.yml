@@ -1,0 +1,22 @@
+name: Deploy to R7000
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, r7000, edu]
+    timeout-minutes: 45
+    steps:
+      - name: Deploy main to R7000
+        run: /data/ci/deploy.sh edu
