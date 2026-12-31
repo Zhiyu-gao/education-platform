@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /prod-api/
+Disallow: /ai-api/
+
+Sitemap: https://edu.nrydawang.shop/sitemap.xml
