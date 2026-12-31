@@ -65,7 +65,7 @@
           主控制台负责管理者全局业务；Pad 端面向老师与学生；Spring Boot 承载核心业务，FastAPI 专注 AI 能力。
         </p>
         <div class="hero-actions">
-          <button class="btn primary" @click="showLoginPanel = true">进入管理端登录</button>
+          <button class="btn primary" @click.stop="showLoginPanel = true">进入管理端登录</button>
           <button class="btn ghost" @click="goPadAuth">进入 Pad 端</button>
         </div>
       </section>
