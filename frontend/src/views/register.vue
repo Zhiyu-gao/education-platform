@@ -70,7 +70,7 @@
     </el-form>
     <!--  底部  -->
     <div class="el-register-footer">
-      <span>Copyright © 2018-2025 ruoyi.vip All Rights Reserved.</span>
+      <span>© 2026 志羽 · 融合RAG的智能教育平台</span>
     </div>
   </div>
 </template>
